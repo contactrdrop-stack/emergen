@@ -83,9 +83,9 @@ const Footer = () => {
           <div>
             <h4 className="text-[#39ff14] font-bold mb-4 neon-text-green-subtle">CONTACT</h4>
             <ul className="space-y-3 text-gray-400 text-sm">
-              <li>📍 Paris, France</li>
-              <li>📧 contact@forcefit.com</li>
-              <li>📞 +33 1 23 45 67 89</li>
+              <li>📍 Genève, Suisse 🇨🇭</li>
+              <li>📧 contact@forcefit.ch</li>
+              <li>📞 +41 22 123 45 67</li>
             </ul>
             <Link
               to="/contact"
@@ -99,7 +99,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-[#39ff14]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © 2025 Force Fit. Tous droits réservés.
+            © 2025 Force Fit. Marque suisse 🇨🇭 Tous droits réservés.
           </p>
           <div className="flex items-center gap-6 text-sm">
             <Link to="/mentions-legales" className="text-gray-500 hover:text-[#39ff14] transition-colors">
