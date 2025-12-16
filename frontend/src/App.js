@@ -38,6 +38,7 @@ function App() {
             </Routes>
           </main>
           <Footer />
+          <ChatBot />
         </BrowserRouter>
       </div>
     </CartProvider>
