@@ -127,8 +127,8 @@ const ContactPage = () => {
                     <MapPin className="text-[#39ff14]" size={24} />
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold mb-1">Adresse</h3>
-                    <p className="text-gray-400">123 Avenue du Sport<br />75008 Paris, France</p>
+                    <h3 className="text-white font-semibold mb-1">Adresse 🇨🇭</h3>
+                    <p className="text-gray-400">15 Rue du Rhône<br />1204 Genève, Suisse</p>
                   </div>
                 </div>
 
@@ -138,8 +138,8 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">Email</h3>
-                    <a href="mailto:contact@forcefit.com" className="text-[#39ff14] hover:underline">
-                      contact@forcefit.com
+                    <a href="mailto:contact@forcefit.ch" className="text-[#39ff14] hover:underline">
+                      contact@forcefit.ch
                     </a>
                   </div>
                 </div>
@@ -150,8 +150,8 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">Téléphone</h3>
-                    <a href="tel:+33123456789" className="text-[#39ff14] hover:underline">
-                      +33 1 23 45 67 89
+                    <a href="tel:+41221234567" className="text-[#39ff14] hover:underline">
+                      +41 22 123 45 67
                     </a>
                   </div>
                 </div>
@@ -164,17 +164,20 @@ const ContactPage = () => {
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-gray-400">Lundi - Vendredi</span>
-                  <span className="text-white font-semibold">9h00 - 19h00</span>
+                  <span className="text-white font-semibold">9h00 - 18h30</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Samedi</span>
-                  <span className="text-white font-semibold">10h00 - 18h00</span>
+                  <span className="text-white font-semibold">10h00 - 17h00</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Dimanche</span>
                   <span className="text-[#ff1493] font-semibold">Fermé</span>
                 </div>
               </div>
+              <p className="text-gray-500 text-sm mt-4">
+                💬 Chatbot SAV disponible 24h/24
+              </p>
             </div>
           </div>
         </div>
