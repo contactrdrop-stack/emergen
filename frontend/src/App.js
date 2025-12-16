@@ -1,53 +1,44 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import React from 'react';
+import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import CartDrawer from './components/CartDrawer';
+import HomePage from './pages/HomePage';
+import ContactPage from './pages/ContactPage';
+import CheckoutPage from './pages/CheckoutPage';
+import CategoryPage from './pages/CategoryPage';
+import BlogPage from './pages/BlogPage';
+import AboutPage from './pages/AboutPage';
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <CartProvider>
+      <div className="App min-h-screen bg-[#0a0a0a]">
+        <BrowserRouter>
+          <Header />
+          <CartDrawer />
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/hommes/:category" element={<CategoryPage />} />
+              <Route path="/femmes/:category" element={<CategoryPage />} />
+              <Route path="/blog/:category" element={<BlogPage />} />
+              <Route path="/about/:section" element={<AboutPage />} />
+              {/* Fallback routes */}
+              <Route path="/nouveautes" element={<HomePage />} />
+              <Route path="/mentions-legales" element={<HomePage />} />
+              <Route path="/cgv" element={<HomePage />} />
+              <Route path="/confidentialite" element={<HomePage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </BrowserRouter>
+      </div>
+    </CartProvider>
   );
 }
 
