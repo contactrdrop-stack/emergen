@@ -680,65 +680,77 @@ export const blogPosts = [
 ];
 
 // Liste complète des accessoires (identique pour Hommes et Femmes)
+// Classés par popularité sur le marché du sport
 export const accessoiresList = [
-  // Sports
+  // Sports populaires (par ordre de marché)
+  { name: "Fitness", slug: "fitness", type: "sport" },
   { name: "Football", slug: "football", type: "sport" },
+  { name: "Yoga", slug: "yoga", type: "sport" },
   { name: "Basket", slug: "basket", type: "sport" },
   { name: "Tennis", slug: "tennis", type: "sport" },
   { name: "Rugby", slug: "rugby", type: "sport" },
   { name: "F1", slug: "f1", type: "sport" },
-  { name: "Fitness", slug: "fitness", type: "sport" },
-  { name: "Yoga", slug: "yoga", type: "sport" },
-  // Accessoires sport
-  { name: "Accessoires sport", slug: "accessoires", type: "accessoire" },
-  { name: "Matériel de sport", slug: "materiel", type: "accessoire" },
-  // Hydratation
-  { name: "Gourde", slug: "hydratation", type: "accessoire" },
-  { name: "Gourdes", slug: "hydratation", type: "accessoire" },
+  
+  // === ACCESSOIRES CLASSÉS PAR POPULARITÉ MARCHÉ ===
+  
+  // 🔥 TOP VENTES - Électronique connectée (très tendance)
+  { name: "Montre sport", slug: "electronique", type: "accessoire", popular: true },
+  { name: "Bracelet sport", slug: "electronique", type: "accessoire", popular: true },
+  { name: "Brassard téléphone", slug: "electronique", type: "accessoire", popular: true },
+  
+  // 🔥 TOP VENTES - Hydratation (essentiel)
+  { name: "Gourde", slug: "hydratation", type: "accessoire", popular: true },
+  { name: "Gourdes", slug: "hydratation", type: "accessoire", popular: true },
+  { name: "Bouteille isotherme", slug: "hydratation", type: "accessoire", popular: true },
   { name: "Bouteille sport", slug: "hydratation", type: "accessoire" },
-  { name: "Bouteille isotherme", slug: "hydratation", type: "accessoire" },
-  // Textile
+  
+  // 🔥 TOP VENTES - Récupération (tendance bien-être)
+  { name: "Pistolet de massage", slug: "recuperation", type: "accessoire", popular: true },
+  { name: "Rouleau de massage", slug: "recuperation", type: "accessoire", popular: true },
+  { name: "Balle de massage", slug: "recuperation", type: "accessoire" },
+  { name: "Accessoires récupération", slug: "recuperation", type: "accessoire" },
+  
+  // 🔥 TOP VENTES - Yoga & Fitness (très demandé)
+  { name: "Tapis yoga", slug: "tapis", type: "accessoire", popular: true },
+  { name: "Tapis de sport", slug: "tapis", type: "accessoire", popular: true },
+  { name: "Bandes de résistance", slug: "elastiques", type: "accessoire", popular: true },
+  { name: "Élastiques fitness", slug: "elastiques", type: "accessoire", popular: true },
+  { name: "Corde à sauter", slug: "elastiques", type: "accessoire", popular: true },
+  
+  // 🔥 TOP VENTES - Sacs (indispensable)
+  { name: "Sac de sport", slug: "sacs", type: "accessoire", popular: true },
+  { name: "Sacs de sport", slug: "sacs", type: "accessoire" },
+  { name: "Sac banane sport", slug: "sacs", type: "accessoire", popular: true },
+  { name: "Sac à chaussures", slug: "sacs", type: "accessoire" },
+  
+  // 🔥 TOP VENTES - Gants (populaire musculation)
+  { name: "Gants musculation", slug: "gants", type: "accessoire", popular: true },
+  { name: "Gants fitness", slug: "gants", type: "accessoire", popular: true },
+  { name: "Gants de sport", slug: "gants", type: "accessoire" },
+  { name: "Gants techniques", slug: "gants", type: "accessoire" },
+  { name: "Mitaines sport", slug: "gants", type: "accessoire" },
+  
+  // Textile sport (populaire)
+  { name: "Casquette sport", slug: "textile", type: "accessoire", popular: true },
+  { name: "Chaussettes de compression", slug: "textile", type: "accessoire", popular: true },
   { name: "Serviette sport", slug: "textile", type: "accessoire" },
-  { name: "Casquette sport", slug: "textile", type: "accessoire" },
   { name: "Bonnet sport", slug: "textile", type: "accessoire" },
   { name: "Tour de cou sport", slug: "textile", type: "accessoire" },
-  { name: "Chaussettes de compression", slug: "textile", type: "accessoire" },
-  // Sacs
-  { name: "Sac de sport", slug: "sacs", type: "accessoire" },
-  { name: "Sacs de sport", slug: "sacs", type: "accessoire" },
-  { name: "Sac à chaussures", slug: "sacs", type: "accessoire" },
-  { name: "Sac banane sport", slug: "sacs", type: "accessoire" },
-  // Running
-  { name: "Ceinture running", slug: "outdoor", type: "accessoire" },
-  { name: "Brassard téléphone", slug: "electronique", type: "accessoire" },
-  // Tapis
-  { name: "Tapis de sport", slug: "tapis", type: "accessoire" },
-  { name: "Tapis yoga", slug: "tapis", type: "accessoire" },
-  // Élastiques & résistance
-  { name: "Élastiques fitness", slug: "elastiques", type: "accessoire" },
-  { name: "Bandes de résistance", slug: "elastiques", type: "accessoire" },
-  { name: "Corde à sauter", slug: "elastiques", type: "accessoire" },
+  
+  // Running & Outdoor
+  { name: "Ceinture running", slug: "outdoor", type: "accessoire", popular: true },
+  { name: "Lunettes de soleil sport", slug: "outdoor", type: "accessoire", popular: true },
+  { name: "Lampe frontale", slug: "outdoor", type: "accessoire" },
+  
+  // Poids & Musculation
   { name: "Poids chevilles", slug: "elastiques", type: "accessoire" },
   { name: "Poids poignets", slug: "elastiques", type: "accessoire" },
   { name: "Sangles de tirage", slug: "elastiques", type: "accessoire" },
   { name: "Ceinture de maintien", slug: "elastiques", type: "accessoire" },
-  // Gants
-  { name: "Gants de sport", slug: "gants", type: "accessoire" },
-  { name: "Mitaines sport", slug: "gants", type: "accessoire" },
-  { name: "Gants fitness", slug: "gants", type: "accessoire" },
-  { name: "Gants musculation", slug: "gants", type: "accessoire" },
-  { name: "Gants techniques", slug: "gants", type: "accessoire" },
-  // Récupération
-  { name: "Rouleau de massage", slug: "recuperation", type: "accessoire" },
-  { name: "Balle de massage", slug: "recuperation", type: "accessoire" },
-  { name: "Pistolet de massage", slug: "recuperation", type: "accessoire" },
-  { name: "Accessoires récupération", slug: "recuperation", type: "accessoire" },
-  // Outdoor
-  { name: "Lampe frontale", slug: "outdoor", type: "accessoire" },
-  { name: "Lunettes de soleil sport", slug: "outdoor", type: "accessoire" },
-  // Électronique
-  { name: "Montre sport", slug: "electronique", type: "accessoire" },
-  { name: "Bracelet sport", slug: "electronique", type: "accessoire" }
+  
+  // Général
+  { name: "Accessoires sport", slug: "accessoires", type: "accessoire" },
+  { name: "Matériel de sport", slug: "materiel", type: "accessoire" }
 ];
 
 export const menuItems = {
