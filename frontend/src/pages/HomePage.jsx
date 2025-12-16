@@ -4,11 +4,11 @@ import { ArrowRight, Zap, Trophy, Star, Sparkles } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import ArticleCard from '../components/ArticleCard';
 import CollaboratorCard from '../components/CollaboratorCard';
-import { products, articles, collaborators, blogPosts } from '../data/mock';
+import { products, articles, collaborators, blogPosts, categories } from '../data/mock';
 
 const HomePage = () => {
-  const newProducts = products.filter((p) => p.isNew);
-  const promoProducts = products.filter((p) => p.isPromo);
+  const newProducts = products.filter((p) => p.isNew).slice(0, 8);
+  const promoProducts = products.filter((p) => p.isPromo).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
