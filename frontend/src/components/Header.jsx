@@ -37,16 +37,38 @@ const Header = () => {
 
   const renderMegaMenu = (gender, accentColor) => (
     <div 
-      className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[800px] bg-[#0a0a0a]/98 border rounded-xl overflow-hidden transition-all duration-300 ${activeDropdown === gender ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
+      className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[900px] bg-[#0a0a0a]/98 border rounded-xl overflow-hidden transition-all duration-300 ${activeDropdown === gender ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
       style={{ borderColor: `${accentColor}50` }}
       onMouseEnter={() => setActiveDropdown(gender)}
       onMouseLeave={() => setActiveDropdown(null)}
     >
       <div className="p-6">
+        {/* TOP TENDANCES - Produits populaires */}
+        <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: `${accentColor}10` }}>
+          <h4 className="text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2" style={{ color: accentColor }}>
+            🔥 Top Tendances
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {popularItems.slice(0, 12).map((item, idx) => (
+              <Link
+                key={`${gender}-pop-${item.slug}-${idx}`}
+                to={`/${gender}/${item.slug}`}
+                className="px-3 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                style={{ 
+                  backgroundColor: accentColor,
+                  color: '#000'
+                }}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Sports Section */}
         <div className="mb-6">
           <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: accentColor }}>
-            Sports
+            ⚽ Sports
           </h4>
           <div className="flex flex-wrap gap-2">
             {sportItems.map((item) => (
@@ -69,7 +91,7 @@ const Header = () => {
         {/* Accessoires Section */}
         <div>
           <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: accentColor }}>
-            Accessoires
+            🛍️ Tous les Accessoires
           </h4>
           <div className="grid grid-cols-3 gap-4">
             {Object.entries(accessoiresByCategory).map(([category, items]) => (
@@ -80,12 +102,12 @@ const Header = () => {
                     <Link
                       key={`${gender}-${item.slug}-${item.name}-${idx}`}
                       to={`/${gender}/${item.slug}`}
-                      className="block text-gray-400 text-sm hover:pl-2 transition-all"
-                      style={{ '--hover-color': accentColor }}
+                      className={`block text-sm hover:pl-2 transition-all ${item.popular ? 'font-medium' : ''}`}
+                      style={{ color: item.popular ? accentColor : '#9ca3af' }}
                       onMouseEnter={(e) => e.target.style.color = accentColor}
-                      onMouseLeave={(e) => e.target.style.color = '#9ca3af'}
+                      onMouseLeave={(e) => e.target.style.color = item.popular ? accentColor : '#9ca3af'}
                     >
-                      {item.name}
+                      {item.popular && '★ '}{item.name}
                     </Link>
                   ))}
                 </div>
