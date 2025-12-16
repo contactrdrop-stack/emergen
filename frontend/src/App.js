@@ -26,6 +26,7 @@ function App() {
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/hommes/:category" element={<CategoryPage />} />
               <Route path="/femmes/:category" element={<CategoryPage />} />
+              <Route path="/categorie/:category" element={<CategoryPage />} />
               <Route path="/blog/:category" element={<BlogPage />} />
               <Route path="/about/:section" element={<AboutPage />} />
               {/* Fallback routes */}
