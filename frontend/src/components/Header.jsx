@@ -18,18 +18,21 @@ const Header = () => {
   // Grouper les accessoires par type pour l'affichage
   const sportItems = accessoiresList.filter(item => item.type === 'sport');
   const accessoireItems = accessoiresList.filter(item => item.type === 'accessoire');
+  
+  // Produits populaires (top marché)
+  const popularItems = accessoireItems.filter(item => item.popular);
 
-  // Grouper les accessoires par catégorie pour l'affichage en colonnes
+  // Grouper les accessoires par catégorie pour l'affichage en colonnes (triés par popularité)
   const accessoiresByCategory = {
-    'Hydratation': accessoireItems.filter(i => i.slug === 'hydratation'),
-    'Sacs': accessoireItems.filter(i => i.slug === 'sacs'),
-    'Textile': accessoireItems.filter(i => i.slug === 'textile'),
-    'Tapis': accessoireItems.filter(i => i.slug === 'tapis'),
-    'Élastiques': accessoireItems.filter(i => i.slug === 'elastiques'),
-    'Gants': accessoireItems.filter(i => i.slug === 'gants'),
-    'Récupération': accessoireItems.filter(i => i.slug === 'recuperation'),
-    'Électronique': accessoireItems.filter(i => i.slug === 'electronique'),
-    'Outdoor': accessoireItems.filter(i => i.slug === 'outdoor'),
+    '🔥 Électronique': accessoireItems.filter(i => i.slug === 'electronique'),
+    '💧 Hydratation': accessoireItems.filter(i => i.slug === 'hydratation'),
+    '💆 Récupération': accessoireItems.filter(i => i.slug === 'recuperation'),
+    '🧘 Tapis & Yoga': accessoireItems.filter(i => i.slug === 'tapis'),
+    '💪 Élastiques': accessoireItems.filter(i => i.slug === 'elastiques'),
+    '👜 Sacs': accessoireItems.filter(i => i.slug === 'sacs'),
+    '🧤 Gants': accessoireItems.filter(i => i.slug === 'gants'),
+    '👕 Textile': accessoireItems.filter(i => i.slug === 'textile'),
+    '🏔️ Outdoor': accessoireItems.filter(i => i.slug === 'outdoor'),
   };
 
   const renderMegaMenu = (gender, accentColor) => (
