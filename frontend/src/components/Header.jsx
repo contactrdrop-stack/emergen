@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, Menu, X, ChevronDown, Search } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { menuItems } from '../data/mock';
+import { menuItems, accessoiresList } from '../data/mock';
 import SearchBar from './SearchBar';
 
 const Header = () => {
@@ -14,6 +14,97 @@ const Header = () => {
   const handleDropdown = (menu) => {
     setActiveDropdown(activeDropdown === menu ? null : menu);
   };
+
+  // Grouper les accessoires par type pour l'affichage
+  const sportItems = accessoiresList.filter(item => item.type === 'sport');
+  const accessoireItems = accessoiresList.filter(item => item.type === 'accessoire');
+
+  // Grouper les accessoires par catégorie pour l'affichage en colonnes
+  const accessoiresByCategory = {
+    'Hydratation': accessoireItems.filter(i => i.slug === 'hydratation'),
+    'Sacs': accessoireItems.filter(i => i.slug === 'sacs'),
+    'Textile': accessoireItems.filter(i => i.slug === 'textile'),
+    'Tapis': accessoireItems.filter(i => i.slug === 'tapis'),
+    'Élastiques': accessoireItems.filter(i => i.slug === 'elastiques'),
+    'Gants': accessoireItems.filter(i => i.slug === 'gants'),
+    'Récupération': accessoireItems.filter(i => i.slug === 'recuperation'),
+    'Électronique': accessoireItems.filter(i => i.slug === 'electronique'),
+    'Outdoor': accessoireItems.filter(i => i.slug === 'outdoor'),
+  };
+
+  const renderMegaMenu = (gender, accentColor) => (
+    <div 
+      className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[800px] bg-[#0a0a0a]/98 border rounded-xl overflow-hidden transition-all duration-300 ${activeDropdown === gender ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
+      style={{ borderColor: `${accentColor}50` }}
+      onMouseEnter={() => setActiveDropdown(gender)}
+      onMouseLeave={() => setActiveDropdown(null)}
+    >
+      <div className="p-6">
+        {/* Sports Section */}
+        <div className="mb-6">
+          <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: accentColor }}>
+            Sports
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {sportItems.map((item) => (
+              <Link
+                key={`${gender}-${item.slug}-${item.name}`}
+                to={`/${gender}/${item.slug}`}
+                className="px-3 py-2 rounded-full text-sm transition-all hover:scale-105"
+                style={{ 
+                  backgroundColor: `${accentColor}15`,
+                  color: accentColor,
+                  border: `1px solid ${accentColor}30`
+                }}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Accessoires Section */}
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: accentColor }}>
+            Accessoires
+          </h4>
+          <div className="grid grid-cols-3 gap-4">
+            {Object.entries(accessoiresByCategory).map(([category, items]) => (
+              <div key={category}>
+                <h5 className="text-white font-semibold text-sm mb-2">{category}</h5>
+                <div className="space-y-1">
+                  {items.map((item, idx) => (
+                    <Link
+                      key={`${gender}-${item.slug}-${item.name}-${idx}`}
+                      to={`/${gender}/${item.slug}`}
+                      className="block text-gray-400 text-sm hover:pl-2 transition-all"
+                      style={{ '--hover-color': accentColor }}
+                      onMouseEnter={(e) => e.target.style.color = accentColor}
+                      onMouseLeave={(e) => e.target.style.color = '#9ca3af'}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* View All Link */}
+        <div className="mt-6 pt-4 border-t" style={{ borderColor: `${accentColor}20` }}>
+          <Link
+            to={`/${gender}`}
+            className="inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
+            style={{ color: accentColor }}
+          >
+            Voir tous les produits {gender === 'hommes' ? 'Homme' : 'Femme'}
+            <span>→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -36,54 +127,26 @@ const Header = () => {
                 Accueil
               </Link>
 
-              {/* Hommes Dropdown */}
-              <div className="relative group">
+              {/* Hommes Mega Menu */}
+              <div className="relative">
                 <button
                   className="nav-link-neon text-[#39ff14] flex items-center gap-1"
                   onMouseEnter={() => setActiveDropdown('hommes')}
                 >
                   Hommes <ChevronDown size={16} />
                 </button>
-                <div
-                  className={`absolute top-full left-0 mt-2 w-48 bg-[#0a0a0a]/95 border border-[#00bfff]/50 rounded-lg overflow-hidden transition-all duration-300 ${activeDropdown === 'hommes' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
-                  onMouseEnter={() => setActiveDropdown('hommes')}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  {menuItems.hommes.map((item) => (
-                    <Link
-                      key={item.slug}
-                      to={`/hommes/${item.slug}`}
-                      className="block px-4 py-3 text-[#00bfff] hover:bg-[#00bfff]/20 transition-colors neon-text-blue-subtle"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+                {renderMegaMenu('hommes', '#00bfff')}
               </div>
 
-              {/* Femmes Dropdown */}
-              <div className="relative group">
+              {/* Femmes Mega Menu */}
+              <div className="relative">
                 <button
                   className="nav-link-neon text-[#39ff14] flex items-center gap-1"
                   onMouseEnter={() => setActiveDropdown('femmes')}
                 >
                   Femmes <ChevronDown size={16} />
                 </button>
-                <div
-                  className={`absolute top-full left-0 mt-2 w-48 bg-[#0a0a0a]/95 border border-[#ff1493]/50 rounded-lg overflow-hidden transition-all duration-300 ${activeDropdown === 'femmes' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
-                  onMouseEnter={() => setActiveDropdown('femmes')}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  {menuItems.femmes.map((item) => (
-                    <Link
-                      key={item.slug}
-                      to={`/femmes/${item.slug}`}
-                      className="block px-4 py-3 text-[#ff1493] hover:bg-[#ff1493]/20 transition-colors neon-text-pink-subtle"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+                {renderMegaMenu('femmes', '#ff1493')}
               </div>
 
               {/* Blog Dropdown */}
@@ -176,12 +239,13 @@ const Header = () => {
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="lg:hidden py-4 border-t border-[#39ff14]/20">
+            <div className="lg:hidden py-4 border-t border-[#39ff14]/20 max-h-[80vh] overflow-y-auto">
               <nav className="flex flex-col space-y-2">
                 <Link to="/" className="mobile-nav-link text-[#39ff14]" onClick={() => setMobileMenuOpen(false)}>
                   Accueil
                 </Link>
                 
+                {/* Mobile Hommes */}
                 <div>
                   <button
                     className="mobile-nav-link text-[#39ff14] w-full flex items-center justify-between"
@@ -190,12 +254,24 @@ const Header = () => {
                     Hommes <ChevronDown size={16} className={`transition-transform ${activeDropdown === 'hommes-mobile' ? 'rotate-180' : ''}`} />
                   </button>
                   {activeDropdown === 'hommes-mobile' && (
-                    <div className="pl-4 mt-2 space-y-2 border-l-2 border-[#00bfff]/50">
-                      {menuItems.hommes.map((item) => (
+                    <div className="pl-4 mt-2 space-y-1 border-l-2 border-[#00bfff]/50 max-h-60 overflow-y-auto">
+                      <p className="text-[#00bfff] text-xs font-bold uppercase mb-2">Sports</p>
+                      {sportItems.map((item) => (
                         <Link
-                          key={item.slug}
+                          key={`mobile-h-${item.slug}`}
                           to={`/hommes/${item.slug}`}
-                          className="block py-2 text-[#00bfff] text-sm"
+                          className="block py-1 text-[#00bfff] text-sm"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                      <p className="text-[#00bfff] text-xs font-bold uppercase mt-3 mb-2">Accessoires</p>
+                      {accessoireItems.slice(0, 20).map((item, idx) => (
+                        <Link
+                          key={`mobile-h-acc-${item.slug}-${idx}`}
+                          to={`/hommes/${item.slug}`}
+                          className="block py-1 text-gray-400 text-sm hover:text-[#00bfff]"
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {item.name}
@@ -205,6 +281,7 @@ const Header = () => {
                   )}
                 </div>
 
+                {/* Mobile Femmes */}
                 <div>
                   <button
                     className="mobile-nav-link text-[#39ff14] w-full flex items-center justify-between"
@@ -213,12 +290,24 @@ const Header = () => {
                     Femmes <ChevronDown size={16} className={`transition-transform ${activeDropdown === 'femmes-mobile' ? 'rotate-180' : ''}`} />
                   </button>
                   {activeDropdown === 'femmes-mobile' && (
-                    <div className="pl-4 mt-2 space-y-2 border-l-2 border-[#ff1493]/50">
-                      {menuItems.femmes.map((item) => (
+                    <div className="pl-4 mt-2 space-y-1 border-l-2 border-[#ff1493]/50 max-h-60 overflow-y-auto">
+                      <p className="text-[#ff1493] text-xs font-bold uppercase mb-2">Sports</p>
+                      {sportItems.map((item) => (
                         <Link
-                          key={item.slug}
+                          key={`mobile-f-${item.slug}`}
                           to={`/femmes/${item.slug}`}
-                          className="block py-2 text-[#ff1493] text-sm"
+                          className="block py-1 text-[#ff1493] text-sm"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                      <p className="text-[#ff1493] text-xs font-bold uppercase mt-3 mb-2">Accessoires</p>
+                      {accessoireItems.slice(0, 20).map((item, idx) => (
+                        <Link
+                          key={`mobile-f-acc-${item.slug}-${idx}`}
+                          to={`/femmes/${item.slug}`}
+                          className="block py-1 text-gray-400 text-sm hover:text-[#ff1493]"
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {item.name}
@@ -228,6 +317,7 @@ const Header = () => {
                   )}
                 </div>
 
+                {/* Mobile Blog */}
                 <div>
                   <button
                     className="mobile-nav-link text-[#39ff14] w-full flex items-center justify-between"
@@ -251,6 +341,7 @@ const Header = () => {
                   )}
                 </div>
 
+                {/* Mobile About */}
                 <div>
                   <button
                     className="mobile-nav-link text-[#39ff14] w-full flex items-center justify-between"
